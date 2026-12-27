@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2C3E50">
+<meta name="description" content="For service members PCSing to Vicenza: compare the cost of renting and buying over your tour, with OHA for renters and owners and an estimated cost of money.">
+<script>try{if(window.self!==window.top)document.documentElement.classList.add("embedded")}catch(e){document.documentElement.classList.add("embedded")}</script>
+<title>PCS to Vicenza: Rent or Buy? — Giuliato&amp;Battistin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/*STILE_COMUNE*/
+/*STILE*/
+</style>
+</head>
+<body>
+<main class="container">
+<header class="page-head">
+  <p class="brand" translate="no">Giuliato&amp;Battistin · Utility</p>
+  <h1>PCS to Vicenza: Rent or Buy?</h1>
+  <p class="subtitle"><strong>For service members PCSing to Vicenza</strong></p>
+  <p class="subtitle">For the length of your tour, is it cheaper out of pocket to rent or to buy? Everything is calculated in your browser: nothing you enter is saved or sent.</p>
+</header>
+
+<form id="f" novalidate autocomplete="off">
+  <fieldset class="wide passo">
+    <legend><span class="n" aria-hidden="true">1</span> Your rank</legend>
+    <div class="field">
+      <span class="choices-label" id="l-fascia">Pay grade</span>
+      <div class="seg gradi" role="radiogroup" aria-labelledby="l-fascia" id="fasce"></div>
+    </div>
+    <div class="field">
+      <span class="choices-label" id="l-fam">Dependents</span>
+      <div class="seg due" role="radiogroup" aria-labelledby="l-fam">
+        <label class="choice"><input type="radio" name="fam" value="con"> <span>With dependents</span></label>
+        <label class="choice"><input type="radio" name="fam" value="senza"> <span>Without dependents</span></label>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset class="wide passo">
+    <legend><span class="n" aria-hidden="true">2</span> Your tour and the two homes</legend>
+    <div class="grid3">
+      <div class="field">
+        <label for="anni">Tour length</label>
+        <select id="anni" name="anni"></select>
+      </div>
+      <div class="field">
+        <label for="prezzo">Purchase price (€)</label>
+        <input type="text" id="prezzo" name="prezzo" inputmode="decimal" placeholder="e.g. 250,000…" aria-describedby="e-prezzo h-prezzo">
+        <span class="field-error" id="e-prezzo" role="alert" hidden></span>
+        <span class="hint" id="h-prezzo">The home you are considering, without taxes and fees.</span>
+      </div>
+      <div class="field">
+        <label for="canone">Typical rent (€ per month)</label>
+        <input type="text" id="canone" name="canone" inputmode="decimal" placeholder="e.g. 1,500…" aria-describedby="e-canone h-canone">
+        <span class="field-error" id="e-canone" role="alert" hidden></span>
+        <span class="hint" id="h-canone">What you would pay for a similar home if you rented.</span>
+      </div>
+    </div>
+  </fieldset>
+</form>
+
+<p class="sr-titolo" id="stato" role="status"></p>
+
+<section class="results" aria-label="Result, notices and contact">
+  <div id="res"></div>
+
+  <h2>Before you decide</h2>
+  <div class="avvisi">
+    <div class="avv"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.1"/></svg><p><strong>If you buy, OHA does not stop.</strong> Your rental allowance is based on an “equivalent rent”: your purchase price divided by 120, paid up to your rank’s cap — the same cap that applies to renters. The utility allowance is paid to owners and renters alike, so this tool leaves it out of both sides.</p></div>
+    <div class="avv"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.1"/></svg><p><strong>VA loans cannot be used to buy a home in Italy.</strong> If you buy, you will need cash or an Italian mortgage. The financing figures on this page use the stated planning assumptions, not a quote.</p></div>
+    <div class="avv"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.1"/></svg><p><strong>Confirm your position before you decide.</strong> OHA rules are federal, but housing assignment policies are local: in the Vicenza area, some accompanied service members are assigned government housing. Check with the Housing Office and your Finance office whether buying or renting on the local economy is authorized in your case, and how OHA would apply to you.</p></div>
+    <div class="avv"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.1"/></svg><p><strong>DoD civilians are not covered by this tool.</strong> Civilians receive a Living Quarters Allowance (LQA) under different rules, which can also cover an owned home. Ask your CPAC office for your LQA rates before using any figure on this page.</p></div>
+  </div>
+
+  <h2>Limits of this estimate</h2>
+  <p class="limiti">This tool gives a planning estimate on the assumptions shown, at today’s OHA rates for Vicenza (IT073, DTMO, effective 16 December 2026). OHA rates change with DTMO updates and with the euro–dollar exchange rate, and your Finance office confirms the allowance that applies to you. Buying costs are a planning estimate; your notary (notaio) confirms the exact taxes and fees on your deed. The cost of money is shown only through the two stated scenarios — an assumed 3% a year on all the cash you pay up front, and, if you finance, interest on an assumed mortgage of 80% of the price at 3.5% fixed over 25 years plus the same 3% on your down payment and buying costs — and your real financing can cost more or less. A negative buying figure is not a guaranteed gain: it assumes you can resell at the purchase price at the end of your tour, and PCS orders can change and shorten a tour. This is not legal, tax or financial advice.</p>
+  <p class="fonte" id="fonte"></p>
+
+  <p class="invito-contatto">Want to go through your own case, for a rental or a purchase? Talk to Giuliato&amp;Battistin, the real estate agency in Vicenza that made this tool.</p>
+  <div class="actions no-print">
+    <button type="button" class="btn btn-secondary" id="btn-print" hidden>Print or save the summary</button>
+    <a class="btn btn-link" href="https://giuliatobattistin.it/en/contacts" target="_top" rel="noopener">Talk to us about your case</a>
+  </div>
+  <div class="contatti" translate="no">Giuliato&amp;Battistin agenzia immobiliare · Corso SS. Felice e Fortunato 29, 36100 Vicenza, Italy · mgiuliato@giuliatobattistin.it · www.giuliatobattistin.it</div>
+</section>
+</main>
+
+<script>
+/*DATI*/
+/*CALCOLO*/
+/*UI*/
+</script>
+</body>
+</html>
