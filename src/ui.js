@@ -81,7 +81,7 @@
       ' If your agency fee is not reimbursed, add ' + eur(a.provvigioneSeNonRimborsata) + ' to the cost of renting.</p>');
 
     // OHA da proprietario
-    h.push('<div class="oha"><h2>Your OHA if you buy</h2><p class="grande">' + eur(b.ohaMensile) + ' a month, ' + eur(b.ohaTotale) + ' over your tour</p><p>' + eur(r.prezzo) + ' divided by ' + REGOLE_OHA.divisoreProprietario + ' is ' + eur(b.affittoEquivalente) + ' a month' +
+    h.push('<div class="oha"><h2>Your OHA if you buy</h2><p class="grande"><span class="nw oha-mese">' + testoEur(b.ohaMensile) + '</span> a month, ' + eur(b.ohaTotale) + ' over your tour</p><p>' + eur(r.prezzo) + ' divided by ' + REGOLE_OHA.divisoreProprietario + ' is ' + eur(b.affittoEquivalente) + ' a month' +
       (b.ohaAlTetto ? ', paid up to your ' + eur(a.tetto) + ' cap.' : ', within your ' + eur(a.tetto) + ' cap.') + '</p></div>');
 
     // Pareggio
@@ -152,9 +152,9 @@
     if (html === ultimo) return;
     var primoAvvio = ultimo === null;
     ultimo = html; $('res').innerHTML = html;
-    // Motion kit: le quattro cifre del confronto scorrono dal valore mostrato prima; il valore finale resta testoEur().
-    var celle = r ? $('res').querySelectorAll('.cifre dd .nw') : [];
-    var fini = r ? [r.affitto.totale, r.acquisto.netto, r.denaro.contanti.netto, r.denaro.finanziato.netto] : [];
+    // Motion kit: le quattro cifre del confronto e l'OHA mensile scorrono dal valore mostrato prima; il valore finale resta testoEur().
+    var celle = r ? [].slice.call($('res').querySelectorAll('.cifre dd .nw')).concat([$('res').querySelector('.oha-mese')]) : [];
+    var fini = r ? [r.affitto.totale, r.acquisto.netto, r.denaro.contanti.netto, r.denaro.finanziato.netto, r.acquisto.ohaMensile] : [];
     for (var k = 0; k < celle.length && window.GBMotion; k++) (function (k) {
       var da = typeof mostrati[k] === 'number' ? mostrati[k] : 0;
       celle[k].textContent = testoEur(da); mostrati[k] = da;

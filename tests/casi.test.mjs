@@ -44,8 +44,17 @@ test('Caso E: gradi O1E, O2E, O3E', () => {
   assert.equal(cercaFascia(OHA, 'O3E'), cercaFascia(OHA, 'O-4'));
   assert.notEqual(cercaFascia(OHA, 'O3E'), cercaFascia(OHA, 'O-3'));
 });
-test('Caso E: dati.js identico al Progetto 1', { skip: !existsSync(PROGETTO_1) && 'Progetto 1 non presente accanto' }, () => {
-  assert.deepEqual(OHA, JSON.parse(JSON.stringify(componi(leggiProgetto1()))));
+test('Caso E: dati.js uguale al Progetto 1, grado per grado', { skip: !existsSync(PROGETTO_1) && 'Progetto 1 non presente accanto' }, () => {
+  // Confronto per valori: il Progetto 1 elenca le fasce una per una, qui sono riunite in quattro gruppi.
+  const p1 = leggiProgetto1(), norma = (g) => g.replace(/-/g, '');
+  const qui = {}, la = {};
+  for (const f of OHA.fasce) for (const g of f.gradi) qui[norma(g)] = { con: f.tetto.con, senza: f.tetto.senza };
+  for (const b of p1.bands) for (const g of b.grades) la[norma(g)] = { con: b.rent.with, senza: b.rent.without };
+  assert.deepEqual(Object.keys(qui).sort(), Object.keys(la).sort(), 'stessi gradi nei due progetti');
+  for (const g of Object.keys(la)) assert.deepEqual(qui[g], la[g], 'tetto del grado ' + g);
+  assert.deepEqual([OHA.utility.con, OHA.utility.senza, OHA.miha, OHA.cambio, OHA.efficacia, OHA.localita],
+    [p1.utility.with, p1.utility.without, p1.miha, p1.roe, p1.effectiveDate, p1.locality]);
+  assert.equal(OHA.verifica, componi(p1).verifica);
 });
 test('Caso H: margini 2.175,00 e −31,08 al centesimo', () => {
   const e = run(caso('H').input);
