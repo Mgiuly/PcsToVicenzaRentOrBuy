@@ -129,7 +129,7 @@
     return h.join('');
   }
 
-  var ultimo = null, prima = true, timer;
+  var ultimo = null, prima = true, timer, mostrati = [];
   function annuncia(t) { clearTimeout(timer); timer = setTimeout(function () { if ($('stato').textContent !== t) $('stato').textContent = t; }, 700); }
   function render() {
     var prezzo = campo('prezzo', 'Enter a purchase price above zero.', '250,000');
@@ -152,6 +152,14 @@
     if (html === ultimo) return;
     var primoAvvio = ultimo === null;
     ultimo = html; $('res').innerHTML = html;
+    // Motion kit: le quattro cifre del confronto scorrono dal valore mostrato prima; il valore finale resta testoEur().
+    var celle = r ? $('res').querySelectorAll('.cifre dd .nw') : [];
+    var fini = r ? [r.affitto.totale, r.acquisto.netto, r.denaro.contanti.netto, r.denaro.finanziato.netto] : [];
+    for (var k = 0; k < celle.length && window.GBMotion; k++) (function (k) {
+      var da = typeof mostrati[k] === 'number' ? mostrati[k] : 0;
+      celle[k].textContent = testoEur(da); mostrati[k] = da;
+      GBMotion.animateNumber(celle[k], fini[k], { from: da, format: function (v) { mostrati[k] = v; return testoEur(Math.round(v)); } });
+    })(k);
     if (r && prima) { $('res').classList.add('reveal'); prima = false; }
     if (!primoAvvio) annuncia(r ? $('res').querySelector('.esito').textContent : testo);
   }

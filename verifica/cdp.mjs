@@ -27,7 +27,7 @@ const R = { casi: {}, axe: {}, larghezze: {} };
 await vp(1024); await vai(PAGINA);
 R.vuota = await ev(`document.getElementById('res').textContent`);
 await ev(AXE + ';1'); R.axe.vuota = await ev(AXERUN);
-for (const c of CASI) { await ev(compila(c.input)); await attesa(350);
+for (const c of CASI) { await ev(compila(c.input)); await attesa(900);
   const e = calcola(c.input, OHA, IPOTESI, REGOLE_OHA);
   const t = await ev(`({esito:document.querySelector('.esito').textContent,sotto:document.querySelector('.sotto')?.textContent,cifre:[...document.querySelectorAll('.cifra dd')].map(x=>x.textContent),oha:document.querySelector('.oha .grande').textContent,pari:document.querySelectorAll('.sezione p')[0].textContent,sens:[...document.querySelectorAll('.sens tbody tr')].map(r=>[...r.querySelectorAll('td')].slice(0,3).map(x=>x.textContent)),cambi:document.querySelectorAll('.cambia').length})`);
   const sens = [...e.sensibilita.ingresso, e.sensibilita.apprezzamento];
@@ -42,7 +42,7 @@ const TAGLI = `(()=>{const out=[];const W=document.documentElement.clientWidth;i
 document.querySelectorAll('body *').forEach(e=>{const s=getComputedStyle(e);if(s.display==='none'||!e.offsetParent||e.closest('.sr-titolo'))return;const th=e.closest('.sens thead');if(th&&getComputedStyle(th).position==='absolute')return;const r=e.getBoundingClientRect();if(!r.width)return;
 if(r.right>W+1)out.push('fuori a destra: '+e.tagName+'.'+e.className);if(e.scrollWidth>e.clientWidth+1&&e.children.length===0&&s.overflowX==='visible'&&e.clientWidth>0)out.push('tagliato: '+e.textContent.slice(0,30))});
 document.querySelectorAll('.tbl-wrap').forEach(t=>{if(t.scrollWidth>t.clientWidth+1)out.push('tabella con scorrimento')});document.querySelectorAll('.nw').forEach(n=>{if(n.getClientRects().length>1)out.push('importo spezzato: '+n.textContent)});return out})()`;
-for (const w of [375, 768, 1024, 1440]) for (const id of ['A', 'B', 'F']) { await vp(w); await vai(PAGINA); await ev(compila(caso(id))); await attesa(450); R.larghezze[w + id] = await ev(TAGLI); if (id === 'A') { await scatta(`pagina-${w}`, w);
+for (const w of [375, 768, 1024, 1440]) for (const id of ['A', 'B', 'F']) { await vp(w); await vai(PAGINA); await ev(compila(caso(id))); await attesa(900); R.larghezze[w + id] = await ev(TAGLI); if (id === 'A') { await scatta(`pagina-${w}`, w);
   if (w === 375 || w === 768) { await ev(AXE + ';1'); R.axe['A' + w] = await ev(AXERUN); } } }
 await vp(320); await vai(PAGINA); await ev(compila(caso('F'))); await attesa(400); R.larghezze['320F'] = await ev(TAGLI);
 // errori e stato vuoto

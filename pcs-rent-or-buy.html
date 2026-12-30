@@ -103,6 +103,7 @@ td small{display:block;color:var(--sheet-muted);font-weight:400}
 .list{margin:0;padding-left:20px;font-size:13.5px;overflow-wrap:anywhere}.list li+li{margin-top:6px}
 .results :focus-visible{outline-color:var(--teal)}
 
+:root{--ease-premium:cubic-bezier(0.22, 1, 0.36, 1);--ease-soft:cubic-bezier(0.33, 1, 0.68, 1)}
 /* Regole di «Rent or Buy?», in coda allo stile comune (src/stile-comune.css, Progetti 6-8). */
 html{touch-action:manipulation}
 .page-head .subtitle strong{color:var(--white);font-size:17px}
@@ -114,7 +115,7 @@ legend .n{flex:none;display:inline-flex;align-items:center;justify-content:cente
 .seg{display:grid;gap:var(--space-1)}
 .gradi,.due{grid-template-columns:1fr}
 @media (min-width:600px){.gradi,.due{grid-template-columns:1fr 1fr}}
-.seg .choice{min-height:48px;padding:10px 14px;margin:0;border:1px solid var(--line-strong);border-radius:var(--radius-field);font-size:15px;transition:border-color .2s ease,background-color .2s ease}
+.seg .choice{min-height:48px;padding:10px 14px;margin:0;border:1px solid var(--line-strong);border-radius:var(--radius-field);font-size:15px;transition:border-color .2s var(--ease-premium),background-color .2s var(--ease-premium)}
 .seg .choice span{min-width:0}
 .seg .choice:has(input:checked){border-color:var(--mint);background:rgba(50,210,150,.08);color:var(--white)}
 .seg .choice:has(input:focus-visible){outline:2px solid var(--mint);outline-offset:2px}
@@ -176,7 +177,7 @@ td small{font-size:13px}
 .results a:not(.btn){color:var(--teal);text-underline-offset:3px}
 .invito-contatto{margin:var(--space-4) auto 0;max-width:56ch;text-align:center;font-size:16px;text-wrap:balance}
 .actions{margin-top:var(--space-2);display:flex;justify-content:center;gap:var(--space-2);flex-wrap:wrap}
-.btn{letter-spacing:.02em;padding:14px 28px;text-align:center;transition:background-color .2s ease,transform .16s var(--ease-out)}
+.btn{letter-spacing:.02em;padding:14px 28px;text-align:center;transition:background-color .2s var(--ease-premium),transform .16s var(--ease-premium)}
 .btn:hover{transform:none}
 @media (hover:hover) and (pointer:fine){.btn:hover{transform:translateY(-1px)}}
 .btn:active{transform:scale(.97)}
@@ -185,7 +186,7 @@ td small{font-size:13px}
 .btn-link{text-decoration:none;background:var(--teal);color:#fff}
 .btn-link:hover{background:var(--teal-hover)}
 .print-only,.contatti{display:none}
-#res.reveal{animation:reveal .28s var(--ease-out)}
+#res.reveal{animation:reveal .28s var(--ease-premium)}
 @keyframes reveal-fade{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){#res.reveal{animation:reveal-fade .2s ease}.btn:active{transform:none}.seg .choice,.field input[type=text],.field select{transition:none}}
 @media print{
@@ -221,6 +222,7 @@ td small{font-size:13px}
   .fonte{margin-top:6px}.invito-contatto{display:none}
   .contatti{display:block;margin-top:4px;font-size:9pt}
 }
+a.btn{text-decoration:none}
 
 </style>
 </head>
@@ -292,7 +294,8 @@ td small{font-size:13px}
   <p class="invito-contatto">Want to go through your own case, for a rental or a purchase? Talk to Giuliato&amp;Battistin, the real estate agency in Vicenza that made this tool.</p>
   <div class="actions no-print">
     <button type="button" class="btn btn-secondary" id="btn-print" hidden>Print or save the summary</button>
-    <a class="btn btn-link" href="https://giuliatobattistin.it/en/contacts" target="_top" rel="noopener">Talk to us about your case</a>
+    <a class="btn btn-link" href="https://cal.com/marco-giuliato-rhqsn0/primo-contatto-informativo" target="_top" rel="noopener">Book an introductory call (15 min)</a>
+    <a class="btn btn-secondary" href="https://wa.me/390444525447?text=Hello%2C%20I%20have%20just%20used%20the%20PCS%20to%20Vicenza%3A%20Rent%20or%20Buy%3F%20calculator%20on%20your%20website%20and%20I%20would%20like%20to%20talk%20about%20my%20case." target="_top" rel="noopener">Message us on WhatsApp</a>
   </div>
   <div class="contatti" translate="no">Giuliato&amp;Battistin agenzia immobiliare · Corso SS. Felice e Fortunato 29, 36100 Vicenza, Italy · mgiuliato@giuliatobattistin.it · www.giuliatobattistin.it</div>
 </section>
@@ -671,7 +674,7 @@ function calcola(input, oha, ip, regole) {
     return h.join('');
   }
 
-  var ultimo = null, prima = true, timer;
+  var ultimo = null, prima = true, timer, mostrati = [];
   function annuncia(t) { clearTimeout(timer); timer = setTimeout(function () { if ($('stato').textContent !== t) $('stato').textContent = t; }, 700); }
   function render() {
     var prezzo = campo('prezzo', 'Enter a purchase price above zero.', '250,000');
@@ -694,6 +697,14 @@ function calcola(input, oha, ip, regole) {
     if (html === ultimo) return;
     var primoAvvio = ultimo === null;
     ultimo = html; $('res').innerHTML = html;
+    // Motion kit: le quattro cifre del confronto scorrono dal valore mostrato prima; il valore finale resta testoEur().
+    var celle = r ? $('res').querySelectorAll('.cifre dd .nw') : [];
+    var fini = r ? [r.affitto.totale, r.acquisto.netto, r.denaro.contanti.netto, r.denaro.finanziato.netto] : [];
+    for (var k = 0; k < celle.length && window.GBMotion; k++) (function (k) {
+      var da = typeof mostrati[k] === 'number' ? mostrati[k] : 0;
+      celle[k].textContent = testoEur(da); mostrati[k] = da;
+      GBMotion.animateNumber(celle[k], fini[k], { from: da, format: function (v) { mostrati[k] = v; return testoEur(Math.round(v)); } });
+    })(k);
     if (r && prima) { $('res').classList.add('reveal'); prima = false; }
     if (!primoAvvio) annuncia(r ? $('res').querySelector('.esito').textContent : testo);
   }
@@ -718,6 +729,108 @@ function calcola(input, oha, ip, regole) {
     if ('ResizeObserver' in window) new ResizeObserver(send).observe(document.body);
     window.addEventListener('load', send); send();
   })();
+})();
+
+</script>
+<script>
+/* Giuliato e Battistin — Motion Kit (vanilla JS, nessun framework, nessuna richiesta esterna)
+   Due funzioni:
+   1) Curve di easing cubic-bezier calcolate in JS (stessa matematica della libreria bezier-easing).
+   2) Animazione dei totali: il numero scorre dal valore precedente al nuovo con easing premium.
+   Rispetta prefers-reduced-motion: in quel caso il valore viene impostato subito, senza animazione.
+*/
+(function () {
+  'use strict';
+
+  // --- Cubic bezier solver (Newton-Raphson con ripiego in bisezione) ---
+  function cubicBezier(x1, y1, x2, y2) {
+    var NEWTON_ITERATIONS = 4, NEWTON_MIN_SLOPE = 0.001,
+        SUBDIVISION_PRECISION = 0.0000001, SUBDIVISION_MAX_ITERATIONS = 10,
+        K_SPLINE_TABLE_SIZE = 11, K_SAMPLE_STEP_SIZE = 1.0 / (K_SPLINE_TABLE_SIZE - 1.0);
+    var sampleValues = new Float32Array(K_SPLINE_TABLE_SIZE);
+    function A(a1, a2) { return 1.0 - 3.0 * a2 + 3.0 * a1; }
+    function B(a1, a2) { return 3.0 * a2 - 6.0 * a1; }
+    function C(a1) { return 3.0 * a1; }
+    function calcBezier(t, a1, a2) { return ((A(a1, a2) * t + B(a1, a2)) * t + C(a1)) * t; }
+    function getSlope(t, a1, a2) { return 3.0 * A(a1, a2) * t * t + 2.0 * B(a1, a2) * t + C(a1); }
+    for (var i = 0; i < K_SPLINE_TABLE_SIZE; ++i) sampleValues[i] = calcBezier(i * K_SAMPLE_STEP_SIZE, x1, x2);
+    function getTForX(x) {
+      var intervalStart = 0.0, currentSample = 1;
+      while (currentSample !== K_SPLINE_TABLE_SIZE - 1 && sampleValues[currentSample] <= x) {
+        intervalStart += K_SAMPLE_STEP_SIZE; ++currentSample;
+      }
+      --currentSample;
+      var dist = (x - sampleValues[currentSample]) / (sampleValues[currentSample + 1] - sampleValues[currentSample]);
+      var guessForT = intervalStart + dist * K_SAMPLE_STEP_SIZE;
+      var initialSlope = getSlope(guessForT, x1, x2);
+      if (initialSlope >= NEWTON_MIN_SLOPE) {
+        for (var n = 0; n < NEWTON_ITERATIONS; ++n) {
+          var slope = getSlope(guessForT, x1, x2);
+          if (slope === 0.0) return guessForT;
+          guessForT -= (calcBezier(guessForT, x1, x2) - x) / slope;
+        }
+        return guessForT;
+      }
+      if (initialSlope === 0.0) return guessForT;
+      var a = intervalStart, b = intervalStart + K_SAMPLE_STEP_SIZE, t = guessForT, m = 0;
+      while (Math.abs(calcBezier(t, x1, x2) - x) > SUBDIVISION_PRECISION && ++m < SUBDIVISION_MAX_ITERATIONS) {
+        if (x > calcBezier(t, x1, x2)) a = t; else b = t;
+        t = (b - a) * 0.5 + a;
+      }
+      return t;
+    }
+    return function (x) {
+      if (x1 === y1 && x2 === y2) return x;
+      if (x === 0) return 0;
+      if (x === 1) return 1;
+      return calcBezier(getTForX(x), y1, y2);
+    };
+  }
+
+  // Curve del design system: uscita lunga e morbida, arrivo senza rimbalzi.
+  var EASE_PREMIUM = cubicBezier(0.22, 1, 0.36, 1);
+  var EASE_SOFT = cubicBezier(0.33, 1, 0.68, 1);
+
+  function reducedMotion() {
+    return typeof window !== 'undefined' && window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+
+  /* animateNumber(el, to, options)
+     - el: elemento il cui testo mostra la cifra.
+     - to: valore numerico finale.
+     - options.format: funzione (numero) -> stringa; usare SEMPRE il formatter già presente nella pagina.
+     - options.duration: millisecondi (predefinito 650).
+     - options.from: valore di partenza; se assente, usa l'ultimo valore animato sull'elemento o 0.
+     Ogni nuova chiamata sullo stesso elemento annulla l'animazione precedente e riparte dal valore corrente. */
+  function animateNumber(el, to, options) {
+    if (!el) return;
+    options = options || {};
+    var format = options.format || function (v) { return String(Math.round(v)); };
+    var duration = options.duration || 650;
+    var from = (typeof options.from === 'number') ? options.from
+      : (typeof el._gbValue === 'number' ? el._gbValue : 0);
+    if (el._gbRaf) cancelAnimationFrame(el._gbRaf);
+    el._gbValue = to;
+    if (reducedMotion() || duration <= 0 || from === to) {
+      el.textContent = format(to);
+      return;
+    }
+    var start = null;
+    function step(ts) {
+      if (start === null) start = ts;
+      var p = Math.min((ts - start) / duration, 1);
+      var v = from + (to - from) * EASE_PREMIUM(p);
+      el.textContent = format(v);
+      if (p < 1) { el._gbRaf = requestAnimationFrame(step); }
+      else { el.textContent = format(to); el._gbRaf = null; }
+    }
+    el._gbRaf = requestAnimationFrame(step);
+  }
+
+  var api = { cubicBezier: cubicBezier, EASE_PREMIUM: EASE_PREMIUM, EASE_SOFT: EASE_SOFT, animateNumber: animateNumber };
+  if (typeof window !== 'undefined') window.GBMotion = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })();
 
 </script>

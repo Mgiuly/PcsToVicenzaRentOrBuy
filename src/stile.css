@@ -1,3 +1,4 @@
+:root{--ease-premium:cubic-bezier(0.22, 1, 0.36, 1);--ease-soft:cubic-bezier(0.33, 1, 0.68, 1)}
 /* Regole di «Rent or Buy?», in coda allo stile comune (src/stile-comune.css, Progetti 6-8). */
 html{touch-action:manipulation}
 .page-head .subtitle strong{color:var(--white);font-size:17px}
@@ -9,7 +10,7 @@ legend .n{flex:none;display:inline-flex;align-items:center;justify-content:cente
 .seg{display:grid;gap:var(--space-1)}
 .gradi,.due{grid-template-columns:1fr}
 @media (min-width:600px){.gradi,.due{grid-template-columns:1fr 1fr}}
-.seg .choice{min-height:48px;padding:10px 14px;margin:0;border:1px solid var(--line-strong);border-radius:var(--radius-field);font-size:15px;transition:border-color .2s ease,background-color .2s ease}
+.seg .choice{min-height:48px;padding:10px 14px;margin:0;border:1px solid var(--line-strong);border-radius:var(--radius-field);font-size:15px;transition:border-color .2s var(--ease-premium),background-color .2s var(--ease-premium)}
 .seg .choice span{min-width:0}
 .seg .choice:has(input:checked){border-color:var(--mint);background:rgba(50,210,150,.08);color:var(--white)}
 .seg .choice:has(input:focus-visible){outline:2px solid var(--mint);outline-offset:2px}
@@ -71,7 +72,7 @@ td small{font-size:13px}
 .results a:not(.btn){color:var(--teal);text-underline-offset:3px}
 .invito-contatto{margin:var(--space-4) auto 0;max-width:56ch;text-align:center;font-size:16px;text-wrap:balance}
 .actions{margin-top:var(--space-2);display:flex;justify-content:center;gap:var(--space-2);flex-wrap:wrap}
-.btn{letter-spacing:.02em;padding:14px 28px;text-align:center;transition:background-color .2s ease,transform .16s var(--ease-out)}
+.btn{letter-spacing:.02em;padding:14px 28px;text-align:center;transition:background-color .2s var(--ease-premium),transform .16s var(--ease-premium)}
 .btn:hover{transform:none}
 @media (hover:hover) and (pointer:fine){.btn:hover{transform:translateY(-1px)}}
 .btn:active{transform:scale(.97)}
@@ -80,7 +81,7 @@ td small{font-size:13px}
 .btn-link{text-decoration:none;background:var(--teal);color:#fff}
 .btn-link:hover{background:var(--teal-hover)}
 .print-only,.contatti{display:none}
-#res.reveal{animation:reveal .28s var(--ease-out)}
+#res.reveal{animation:reveal .28s var(--ease-premium)}
 @keyframes reveal-fade{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){#res.reveal{animation:reveal-fade .2s ease}.btn:active{transform:none}.seg .choice,.field input[type=text],.field select{transition:none}}
 @media print{
@@ -116,3 +117,4 @@ td small{font-size:13px}
   .fonte{margin-top:6px}.invito-contatto{display:none}
   .contatti{display:block;margin-top:4px;font-size:9pt}
 }
+a.btn{text-decoration:none}
